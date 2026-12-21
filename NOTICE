@@ -1,0 +1,46 @@
+ai-engineering (AECS: AI Engineering Constitution and Project Bootstrap Specification)
+Copyright 2026 Lumos Telos
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+this work except in compliance with the License. You may obtain a copy of the
+License at http://www.apache.org/licenses/LICENSE-2.0 or in the LICENSE file.
+
+---------------------------------------------------------------------------
+Third-party works referenced by name
+---------------------------------------------------------------------------
+
+This repository contains no copied text or code from the works below. It
+refers to them by name, uses publicly documented file formats, and describes
+methods in its own words. Each remains the property of its authors under its
+own licence. Verified 2026-12-21 by reading the linked pages.
+
+Agent Skills specification (SKILL.md format)
+  https://agentskills.io/specification
+  Publisher and licence not stated on the page. Used as a public file format.
+
+Claude Code plugin and skill documentation (plugin.json, marketplace.json layout)
+  https://code.claude.com/docs/en/plugins/manifest-reference.md
+  Published by Anthropic. Licence not stated on the page. Used as a public
+  file format. Claude and Claude Code are trademarks of Anthropic, PBC.
+
+Edict, a programming language for AI agents (named as a verification candidate)
+  https://github.com/Sowiedu/Edict
+  MIT License, Copyright (c) 2026 Sowiedu.
+
+Vera, a programming language designed for LLMs to write (named as a
+verification candidate)
+  https://github.com/aallan/vera
+  MIT License, Copyright (c) 2026 Alasdair Allan.
+
+Boruna, a deterministic, capability-safe language and framework (named as a
+verification candidate)
+  https://github.com/escapeboy/boruna
+  MIT License, Copyright (c) 2026 Boruna Contributors.
+
+Other names mentioned as examples (Z3, TLA+, Alloy, Hypothesis, fast-check,
+proptest, jqwik, QuickCheck, MoonBit, Pel, Quasar, and language or package
+manager names) belong to their respective owners and are cited only to
+identify them.
+
+The AECS specification text in spec/ and the methodology it describes are
+original work of Lumos Telos.

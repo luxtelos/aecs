@@ -1,0 +1,18 @@
+{
+  "name": "ai-engineering",
+  "displayName": "AI Engineering (AECS)",
+  "version": "1.0.0",
+  "description": "Reusable AI Engineering Constitution and Project Bootstrap plugin. Discovers a project, understands its business, assesses architecture and engineering maturity, prepares the development environment, and generates a project-specific constitution (AGENTS.md), skills and verification strategy. Language and framework agnostic.",
+  "author": { "name": "Lumos Telos" },
+  "license": "Apache-2.0",
+  "keywords": [
+    "aecs",
+    "agents-md",
+    "agent-skills",
+    "architecture",
+    "bootstrap",
+    "engineering-constitution",
+    "requirements-traceability",
+    "verification"
+  ]
+}

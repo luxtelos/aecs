@@ -1,0 +1,58 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  structure:
+    name: Validate repository structure
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout cannot fetch from a SHA-256 repository (it initialises
+      # a SHA-1 repo and then cannot find the 64-character commit). This step
+      # detects the object format from the commit id length and works for both.
+      - name: Check out (SHA-1 or SHA-256 repository)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          fmt=sha1; [ "${#GITHUB_SHA}" -eq 64 ] && fmt=sha256
+          git init -q --object-format="$fmt" .
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run AECS validator
+        run: python3 scripts/validate.py
+
+  claude-plugin-validate:
+    name: Validate with Claude Code CLI (best effort)
+    runs-on: ubuntu-latest
+    # Best effort: the Claude Code CLI may require authentication or network
+    # access that is not available in CI, so this job must not block merges.
+    continue-on-error: true
+    steps:
+      # actions/checkout cannot fetch from a SHA-256 repository (it initialises
+      # a SHA-1 repo and then cannot find the 64-character commit). This step
+      # detects the object format from the commit id length and works for both.
+      - name: Check out (SHA-1 or SHA-256 repository)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          fmt=sha1; [ "${#GITHUB_SHA}" -eq 64 ] && fmt=sha256
+          git init -q --object-format="$fmt" .
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Claude Code CLI
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Validate plugin
+        run: claude plugin validate . --strict

@@ -1,0 +1,14 @@
+{
+  "name": "aecs",
+  "owner": { "name": "Lumos Telos" },
+  "metadata": {
+    "description": "AECS: AI Engineering Constitution and Project Bootstrap Specification. One plugin: ai-engineering."
+  },
+  "plugins": [
+    {
+      "name": "ai-engineering",
+      "source": "./",
+      "description": "Project discovery, business understanding, architecture assessment, maturity scoring, environment bootstrap, constitution and skill generation, verification strategy and handover. Twelve skills plus one orchestrator."
+    }
+  ]
+}
